@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import type { ServiceItem } from '../data/servicios';
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+---
+
+<article class="card">
+  <div class="card-media">
+    <Image
+      src={service.image}
+      alt={service.imageAlt}
+      width={640}
+      height={360}
+      loading="lazy"
+    />
+  </div>
+  <div class="card-body">
+    <span class="eyebrow">{service.category}</span>
+    <h3 class="card-title">
+      <a href={`/servicios/${service.slug}/`}>{service.title}</a>
+    </h3>
+    <p>{service.short}</p>
+    <a class="card-link" href={`/servicios/${service.slug}/`}>
+      Ver detalle del servicio &rarr;
+    </a>
+  </div>
+</article>

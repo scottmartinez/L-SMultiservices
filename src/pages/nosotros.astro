@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import alianzaB2b from '../assets/alianza-b2b.jpg';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { getOrganizationJsonLd, SITE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Nosotros"
+  description="Conoce a L&S Multiservices: empresa nicaragüense enfocada en ciberseguridad con Emsisoft Antimalware, correo corporativo, web y soporte técnico."
+  jsonLd={[getOrganizationJsonLd()]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Inicio', href: '/' },
+          { label: 'Nosotros' },
+        ]}
+      />
+
+      <div class="hero-grid" style="align-items: center;">
+        <div>
+          <span class="eyebrow">Sobre nosotros</span>
+          <h1>Soluciones que generan confianza</h1>
+          <p class="lead">
+            Somos una empresa nicaragüense enfocada en brindarte el mejor servicio, para
+            que vos te concentres en hacer crecer tu negocio. En{' '}
+            <strong>{SITE.name}</strong> nos preocupamos por que tengas la mejor atención
+            personalizada.
+          </p>
+          <p>
+            Trabajamos desde {SITE.address.locality}, {SITE.address.country}, acompañando
+            a pymes, oficinas y profesionales independientes en la protección de sus
+            equipos, la consolidación de su correo corporativo y el cuidado preventivo de su
+            plataforma tecnológica.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <Image
+            src={alianzaB2b}
+            alt="Tu negocio y L&S Multiservices haciendo equipo en Nicaragua"
+            width={640}
+            height={420}
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 3.5rem;">
+        <div class="feature-card">
+          <h3>Nuestra misión</h3>
+          <p>
+            Brindar soluciones informáticas confiables y accesibles que protejan la
+            continuidad operativa de cada cliente sin complicaciones técnicas.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Qué hacemos</h3>
+          <p>
+            Distribuimos Emsisoft Antimalware en Nicaragua e implementamos correo
+            corporativo, hosting, páginas web y mantenimiento preventivo y correctivo.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>Área de servicio</h3>
+          <p>
+            Atendemos desde {SITE.address.locality}, Nicaragua, con soporte presencial en
+            Managua y asistencia remota para empresas en todo el país.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

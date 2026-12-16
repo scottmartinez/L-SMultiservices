@@ -1,0 +1,86 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getOrganizationJsonLd, SITE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Contacta a L&S Multiservices en Managua, Nicaragua por WhatsApp (+505 8401-3030), llamada telefónica o correo electrónico."
+  jsonLd={[getOrganizationJsonLd()]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Inicio', href: '/' },
+          { label: 'Contacto' },
+        ]}
+      />
+
+      <div class="section-header">
+        <span class="eyebrow">Atención directa</span>
+        <h1>Contacta a {SITE.name}</h1>
+        <p class="lead">
+          Conversemos sobre seguridad con Emsisoft Antimalware, correo corporativo,
+          páginas web o mantenimiento de equipos para tu empresa en Nicaragua.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="feature-card">
+          <span class="eyebrow">Canales directos</span>
+          <h2>Escríbenos o llámanos</h2>
+          <p>
+            Te atendemos de manera personalizada para cotizaciones, soporte y asesoría
+            técnica.
+          </p>
+          <div class="btn-group" style="margin-top: 1.25rem;">
+            <a
+              class="btn btn-whatsapp"
+              href={SITE.whatsappMsgHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp {SITE.phoneDisplay}
+            </a>
+            <a class="btn btn-primary" href={SITE.phoneHref}>
+              Llamar {SITE.phoneDisplay}
+            </a>
+            <a class="btn btn-secondary" href={SITE.emailHref}>
+              {SITE.email}
+            </a>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <span class="eyebrow">Ubicación</span>
+          <h2>Managua, Nicaragua</h2>
+          <p>
+            <strong>Dirección:</strong> {SITE.address.locality}, {SITE.address.country}
+          </p>
+          <p>
+            <strong>Redes sociales:</strong>{' '}
+            <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>{' '}
+            &middot;{' '}
+            <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer">
+              Facebook
+            </a>
+          </p>
+          <div class="btn-group" style="margin-top: 1.25rem;">
+            <a
+              class="btn btn-secondary"
+              href={SITE.address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver en Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

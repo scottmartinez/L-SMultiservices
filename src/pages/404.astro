@@ -1,0 +1,26 @@
+---
+import { SITE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description={`La página solicitada no existe en ${SITE.name}.`}
+  noindex={true}
+>
+  <section class="section">
+    <div class="container" style="max-width: 680px;">
+      <span class="eyebrow">Error 404</span>
+      <h1>No encontramos esa página</h1>
+      <p class="lead">
+        Es posible que el enlace haya cambiado o que la dirección esté escrita de forma
+        incorrecta. Puedes volver al inicio o revisar nuestros servicios y noticias.
+      </p>
+      <div class="btn-group" style="margin-top: 1.5rem;">
+        <a class="btn btn-primary" href="/">Ir al inicio</a>
+        <a class="btn btn-secondary" href="/servicios/">Ver servicios</a>
+        <a class="btn btn-secondary" href="/noticias/">Ir a noticias</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'noticias'>;
+}
+
+const { post } = Astro.props;
+
+const formattedDate = post.data.pubDate.toLocaleDateString('es-NI', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<article class="card">
+  {
+    post.data.heroImage && (
+      <div class="card-media">
+        <Image
+          src={post.data.heroImage}
+          alt={post.data.heroAlt ?? post.data.title}
+          width={640}
+          height={360}
+          loading="lazy"
+        />
+      </div>
+    )
+  }
+  <div class="card-body">
+    <div class="card-meta">
+      <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+        {formattedDate}
+      </time>
+      <span>{post.data.author}</span>
+    </div>
+    {
+      post.data.tags.length > 0 && (
+        <div class="tag-list">
+          {post.data.tags.slice(0, 2).map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      )
+    }
+    <h3 class="card-title">
+      <a href={`/noticias/${post.id}/`}>{post.data.title}</a>
+    </h3>
+    <p>{post.data.description}</p>
+    <a class="card-link" href={`/noticias/${post.id}/`}>
+      Leer artículo &rarr;
+    </a>
+  </div>
+</article>

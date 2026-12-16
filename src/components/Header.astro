@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import logoNav from '../assets/logo-nav.webp';
+import { SITE } from '../consts';
+
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { href: '/', label: 'Inicio' },
+  { href: '/servicios/', label: 'Servicios' },
+  { href: '/noticias/', label: 'Noticias' },
+  { href: '/nosotros/', label: 'Nosotros' },
+  { href: '/contacto/', label: 'Contacto' },
+];
+
+function isActive(href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+}
+---
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/">
+      <Image src={logoNav} alt={`Logo de ${SITE.name}`} width={36} height={36} loading="eager" />
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav-links">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a
+        class="btn btn-whatsapp nav-desktop-cta"
+        href={SITE.whatsappMsgHref}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp
+      </a>
+
+      <details class="nav-mobile">
+        <summary aria-label="Abrir menú de navegación">Menú</summary>
+        <div class="nav-mobile-panel">
+          {
+            navItems.map((item) => (
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <a
+            class="btn btn-whatsapp"
+            href={SITE.whatsappMsgHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            style="margin-top: 0.4rem;"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

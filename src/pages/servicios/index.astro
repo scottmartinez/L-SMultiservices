@@ -1,0 +1,41 @@
+---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { getOrganizationJsonLd } from '../../consts';
+import { SERVICIOS } from '../../data/servicios';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Servicios de Ciberseguridad y TI en Nicaragua"
+  description="Conoce los servicios de L&S Multiservices: Emsisoft Antimalware, correo corporativo, hosting y páginas web, y mantenimiento de computadoras."
+  jsonLd={[getOrganizationJsonLd()]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Inicio', href: '/' },
+          { label: 'Servicios' },
+        ]}
+      />
+
+      <div class="section-header">
+        <span class="eyebrow">Soluciones empresariales</span>
+        <h1>Servicios tecnológicos de L&amp;S Multiservices</h1>
+        <p class="lead">
+          Ayudamos a empresas y profesionales en Nicaragua a proteger sus equipos,
+          comunicarse con correo corporativo propio, construir presencia web y mantener su
+          infraestructura funcionando de forma estable.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        {SERVICIOS.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

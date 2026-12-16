@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import Faq from '../../components/Faq.astro';
+import { getOrganizationJsonLd, SITE } from '../../consts';
+import { SERVICIOS, type ServiceItem } from '../../data/servicios';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return SERVICIOS.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+
+const serviceUrl = `${SITE.url}/servicios/${service.slug}/`;
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${serviceUrl}#service`,
+  name: service.title,
+  serviceType: service.category,
+  description: service.description,
+  url: serviceUrl,
+  provider: {
+    '@id': `${SITE.url}/#organization`,
+  },
+  areaServed: {
+    '@type': 'Country',
+    name: 'Nicaragua',
+  },
+};
+---
+
+<BaseLayout
+  title={service.title}
+  description={service.description}
+  jsonLd={[getOrganizationJsonLd(), serviceJsonLd]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Inicio', href: '/' },
+          { label: 'Servicios', href: '/servicios/' },
+          { label: service.title },
+        ]}
+      />
+
+      <div class="hero-grid" style="align-items: start; margin-bottom: 3rem;">
+        <div>
+          <span class="eyebrow">{service.category}</span>
+          <h1>{service.title}</h1>
+          <p class="lead">{service.short}</p>
+
+          <div class="summary-box">
+            <div class="summary-box-title">Resumen del servicio</div>
+            <p>{service.description}</p>
+          </div>
+
+          <div class="btn-group">
+            <a
+              class="btn btn-whatsapp"
+              href={SITE.whatsappMsgHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cotizar por WhatsApp
+            </a>
+            <a class="btn btn-secondary" href={SITE.phoneHref}>
+              Llamar {SITE.phoneDisplay}
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <Image
+            src={service.image}
+            alt={service.imageAlt}
+            width={640}
+            height={420}
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <div class="prose" style="margin-bottom: 3rem;">
+        <h2>En qué consiste este servicio</h2>
+        {service.body.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 3.5rem;">
+        <div class="feature-card">
+          <h3>Beneficios clave</h3>
+          <ul class="check-list" style="margin-top: 1rem;">
+            {service.beneficios.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <h3>Qué incluye</h3>
+          <ul class="check-list" style="margin-top: 1rem;">
+            {service.incluye.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <Faq items={service.faqs} heading={`Preguntas frecuentes sobre ${service.title}`} />
+    </div>
+  </section>
+
+  <CtaBanner
+    title={`¿Necesitas asesoría sobre ${service.title}?`}
+    subtitle="Contáctanos por WhatsApp o correo electrónico y revisamos juntos la mejor opción para tu empresa."
+  />
+</BaseLayout>

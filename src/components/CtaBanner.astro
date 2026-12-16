@@ -1,0 +1,37 @@
+---
+import { SITE } from '../consts';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = '¿Listo para proteger y optimizar tu empresa?',
+  subtitle = 'Escríbenos por WhatsApp, llámanos o envíanos un correo para recibir atención personalizada en Managua y toda Nicaragua.',
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>{title}</h2>
+        <p>{subtitle}</p>
+      </div>
+      <div class="btn-group">
+        <a
+          class="btn btn-whatsapp"
+          href={SITE.whatsappMsgHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Hablar por WhatsApp
+        </a>
+        <a class="btn btn-secondary" style="color: #ffffff; border-color: rgba(255,255,255,0.45);" href="/contacto/">
+          Ver canales de contacto
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
