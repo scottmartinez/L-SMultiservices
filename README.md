@@ -18,7 +18,14 @@ npm install
 npm run dev      # Servidor local en http://localhost:4321
 npm run build    # Genera el sitio estático en dist/
 npm run preview  # Previsualiza el build generado
+npm run indexnow # Notifica todas las URLs del sitemap a IndexNow (Bing, Yandex, etc.)
 ```
+
+## Analítica e Indexación
+
+- **Google Analytics 4 (`G-SL2SSBML0R`)** y **Microsoft Clarity (`g9qjtefnsj`)** están integrados en `src/components/BaseHead.astro` y se activan únicamente en el dominio oficial (`www.landsmultiservices.com` / `landsmultiservices.com`) para evitar métricas de prueba en `localhost` o `preview`.
+- **Compatibilidad de sitemap:** `/sitemap.xml` redirige con `301` hacia `/sitemap-index.xml` en `amplify.jsonc`.
+- **IndexNow:** después de publicar contenido nuevo en el dominio oficial, puedes ejecutar `npm run build` seguido de `npm run indexnow` para avisar inmediatamente a los motores compatibles con IndexNow.
 
 ## Cómo agregar una nueva noticia
 

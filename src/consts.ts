@@ -32,6 +32,11 @@ export const SITE = {
     blue: '#1c7cd6',
     whatsapp: '#25D366',
   },
+  analytics: {
+    ga4Id: 'G-SL2SSBML0R',
+    clarityId: 'g9qjtefnsj',
+    prodHosts: ['www.landsmultiservices.com', 'landsmultiservices.com'],
+  },
 } as const;
 
 export function getOrganizationJsonLd() {

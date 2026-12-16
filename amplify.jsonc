@@ -10,6 +10,7 @@
     "output_directory": "dist"
   },
   "routes": {
+    "/sitemap.xml": { "to": "/sitemap-index.xml", "status": 301 },
     "/blog.html": { "to": "/noticias/", "status": 301 },
     "/blog-detail.html": { "to": "/noticias/", "status": 301 },
     "/contact.html": { "to": "/contacto/", "status": 301 },
