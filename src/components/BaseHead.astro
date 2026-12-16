@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/inter';
+import { SITE } from '../consts';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  isHome?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = SITE.defaultOgImage,
+  type = 'website',
+  noindex = false,
+  isHome = false,
+} = Astro.props;
+
+const fullTitle = isHome ? title : `${title} | ${SITE.name}`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(image, Astro.site).toString();
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="author" content={SITE.name} />
+<meta name="theme-color" content={SITE.colors.navy} />
+<link rel="canonical" href={canonicalURL.toString()} />
+<link rel="icon" href="/favicon.ico" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={`Noticias de ${SITE.name}`}
+  href={new URL('/rss.xml', Astro.site).toString()}
+/>
+{noindex ? (
+  <meta name="robots" content="noindex, nofollow" />
+) : (
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+)}
+
+<meta property="og:type" content={type} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:url" content={canonicalURL.toString()} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageURL} />
+<meta property="og:image:alt" content={`${SITE.name} - ${SITE.tagline}`} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageURL} />
+
+<script
+  is:inline
+  define:vars={{
+    ga4Id: SITE.analytics.ga4Id,
+    clarityId: SITE.analytics.clarityId,
+    prodHosts: SITE.analytics.prodHosts,
+  }}
+>
+  if (prodHosts.includes(window.location.hostname)) {
+    // Google Analytics 4
+    const gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
+    document.head.appendChild(gaScript);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', ga4Id);
+
+    // Microsoft Clarity
+    (function (c, l, a, r, i, t, y) {
+      c[a] =
+        c[a] ||
+        function () {
+          (c[a].q = c[a].q || []).push(arguments);
+        };
+      t = l.createElement(r);
+      t.async = 1;
+      t.src = 'https://www.clarity.ms/tag/' + i + '?ref=bwt';
+      y = l.getElementsByTagName(r)[0];
+      y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', clarityId);
+  }
+</script>

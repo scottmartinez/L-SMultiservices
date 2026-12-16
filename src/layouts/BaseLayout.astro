@@ -1,0 +1,50 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE } from '../consts';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  isHome?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  type = 'website',
+  jsonLd = [],
+  noindex = false,
+  isHome = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.language}>
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      noindex={noindex}
+      isHome={isHome}
+    />
+    {jsonLd.map((schema) => <JsonLd data={schema} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
+    <Header />
+    <main id="contenido-principal">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

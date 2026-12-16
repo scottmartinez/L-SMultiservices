@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { getOrganizationJsonLd, SITE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('noticias', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: post,
+  }));
+}
+
+type Props = CollectionEntry<'noticias'>;
+
+const post = Astro.props;
+const { Content } = await render(post);
+
+const formattedPub = post.data.pubDate.toLocaleDateString('es-NI', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+const formattedUpd = post.data.updatedDate?.toLocaleDateString('es-NI', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+const postUrl = `${SITE.url}/noticias/${post.id}/`;
+const ogImage = post.data.heroImage ? post.data.heroImage.src : SITE.defaultOgImage;
+const absoluteHeroImage = new URL(ogImage, SITE.url).toString();
+
+const blogPostingJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': postUrl,
+  },
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  inLanguage: SITE.language,
+  image: absoluteHeroImage,
+  author: {
+    '@type': 'Organization',
+    name: post.data.author,
+    url: SITE.url,
+  },
+  publisher: {
+    '@id': `${SITE.url}/#organization`,
+  },
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  image={ogImage}
+  type="article"
+  jsonLd={[getOrganizationJsonLd(), blogPostingJsonLd]}
+>
+  <article class="section">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { label: 'Inicio', href: '/' },
+          { label: 'Noticias', href: '/noticias/' },
+          { label: post.data.title },
+        ]}
+      />
+
+      <div class="prose">
+        {
+          post.data.tags.length > 0 && (
+            <div class="tag-list">
+              {post.data.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          )
+        }
+
+        <h1>{post.data.title}</h1>
+
+        <div class="card-meta" style="margin-top: 0.75rem;">
+          <span>
+            Publicado el{' '}
+            <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+              {formattedPub}
+            </time>
+          </span>
+          {
+            formattedUpd && post.data.updatedDate && (
+              <span>
+                Actualizado el{' '}
+                <time datetime={post.data.updatedDate.toISOString().slice(0, 10)}>
+                  {formattedUpd}
+                </time>
+              </span>
+            )
+          }
+          <span>Por {post.data.author}</span>
+        </div>
+
+        {
+          post.data.heroImage && (
+            <div class="article-hero-image">
+              <Image
+                src={post.data.heroImage}
+                alt={post.data.heroAlt ?? post.data.title}
+                width={920}
+                height={520}
+                loading="eager"
+              />
+            </div>
+          )
+        }
+
+        <div class="summary-box">
+          <div class="summary-box-title">En resumen</div>
+          <p>{post.data.resumen}</p>
+        </div>
+
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <CtaBanner
+    title="¿Quieres aplicar estas medidas en tu empresa?"
+    subtitle="Conversa con L&S Multiservices por WhatsApp para evaluar tu protección antimalware, correo corporativo o mantenimiento preventivo."
+  />
+</BaseLayout>

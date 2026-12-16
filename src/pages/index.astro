@@ -1,0 +1,190 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import emsisoftMockup from '../assets/emsisoft-mockup.png';
+import CtaBanner from '../components/CtaBanner.astro';
+import Faq from '../components/Faq.astro';
+import NewsCard from '../components/NewsCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { getOrganizationJsonLd, SITE } from '../consts';
+import { SERVICIOS } from '../data/servicios';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allPosts = await getCollection('noticias', ({ data }) => !data.draft);
+const latestPosts = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const homeFaqs = [
+  {
+    q: '¿Qué servicios ofrece L&S Multiservices en Nicaragua?',
+    a: 'Ofrecemos licenciamiento y soporte de Emsisoft Antimalware como distribuidor autorizado, correo corporativo con dominio propio, hosting y desarrollo de páginas web, y mantenimiento preventivo y correctivo de computadoras.',
+  },
+  {
+    q: '¿Dónde están ubicados y cómo atienden a empresas?',
+    a: 'Estamos ubicados en Distrito 6, Managua, Nicaragua. Brindamos atención personalizada de forma presencial en Managua y soporte remoto para empresas en todo el país.',
+  },
+  {
+    q: '¿Por qué implementar Emsisoft Antimalware en una pyme?',
+    a: 'Emsisoft cuenta con más de 20 años de experiencia en ciberseguridad, ofrece protección contra ransomware basada en comportamiento y permite administrar todos los equipos desde una consola centralizada sin ralentizar las computadoras.',
+  },
+  {
+    q: '¿Cómo puedo solicitar una cotización o asesoría?',
+    a: 'Puedes escribirnos directamente por WhatsApp al +505 8401-3030, llamarnos al mismo número o enviarnos un correo a contacto@landsmultiservices.com.',
+  },
+];
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  description: SITE.description,
+  inLanguage: SITE.language,
+  publisher: {
+    '@id': `${SITE.url}/#organization`,
+  },
+};
+
+const whyUs = [
+  {
+    title: 'Distribuidor autorizado Emsisoft',
+    text: 'Respaldo oficial en Nicaragua con una solución de más de 20 años protegiendo equipos empresariales contra malware y ransomware.',
+  },
+  {
+    title: 'Atención personalizada en Nicaragua',
+    text: 'Trato directo y cercano desde Managua para que te concentres en hacer crecer tu negocio mientras cuidamos tu plataforma.',
+  },
+  {
+    title: 'Soluciones integradas en un solo aliado',
+    text: 'Seguridad endpoint, correo corporativo, sitio web y mantenimiento técnico coordinados bajo un mismo equipo responsable.',
+  },
+  {
+    title: 'Enfoque preventivo y transparente',
+    text: 'Diagnósticos claros, configuraciones recomendadas desde el inicio y seguimiento continuo para evitar paradas operativas.',
+  },
+];
+---
+
+<BaseLayout
+  title="L&S Multiservices | Emsisoft Antimalware, Correo Corporativo y Soporte TI en Nicaragua"
+  description={SITE.description}
+  isHome={true}
+  jsonLd={[getOrganizationJsonLd(), websiteJsonLd]}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Managua, Nicaragua &middot; {SITE.tagline}</span>
+        <h1>Ciberseguridad y soluciones informáticas para empresas en Nicaragua</h1>
+        <p class="lead">
+          En L&amp;S Multiservices somos distribuidores autorizados de{' '}
+          <strong>Emsisoft Antimalware</strong> y brindamos correo corporativo, hosting,
+          páginas web y mantenimiento de computadoras con atención personalizada.
+        </p>
+
+        <div class="btn-group" style="margin-top: 1.75rem;">
+          <a
+            class="btn btn-whatsapp"
+            href={SITE.whatsappMsgHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Hablar por WhatsApp
+          </a>
+          <a class="btn btn-secondary" href="/servicios/">
+            Ver servicios
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span><strong>Teléfono / WhatsApp:</strong> {SITE.phoneDisplay}</span>
+          <span><strong>Ubicación:</strong> {SITE.address.locality}</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <Image
+          src={emsisoftMockup}
+          alt="Consola y panel de protección de Emsisoft Antimalware distribuido por L&S Multiservices"
+          width={640}
+          height={480}
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle" id="servicios">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="section-header">
+          <span class="eyebrow">Nuestros servicios</span>
+          <h2>Tecnología confiable para operar sin interrupciones</h2>
+          <p>
+            Cuatro pilares diseñados para proteger tu información, profesionalizar tu
+            comunicación y mantener tus equipos al día.
+          </p>
+        </div>
+        <a class="btn btn-secondary" href="/servicios/">Todos los servicios</a>
+      </div>
+
+      <div class="grid-4">
+        {SERVICIOS.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Por qué elegirnos</span>
+        <h2>Un aliado tecnológico cercano en Managua</h2>
+        <p>
+          Trabajamos para que te concentres en hacer crecer tu empresa con la tranquilidad
+          de contar con soporte real cuando lo necesitas.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        {
+          whyUs.map((item) => (
+            <div class="feature-card">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="section-header">
+          <span class="eyebrow">Noticias y guías</span>
+          <h2>Consejos prácticos de ciberseguridad y TI</h2>
+          <p>
+            Artículos pensados para pequeñas y medianas empresas en Nicaragua sobre
+            protección contra ransomware, correo corporativo y cuidado de equipos.
+          </p>
+        </div>
+        <a class="btn btn-secondary" href="/noticias/">Ver todas las noticias</a>
+      </div>
+
+      <div class="grid-3">
+        {latestPosts.map((post) => <NewsCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Faq items={homeFaqs} />
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

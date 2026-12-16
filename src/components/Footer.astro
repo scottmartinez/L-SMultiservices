@@ -1,0 +1,80 @@
+---
+import { SITE } from '../consts';
+import { SERVICIOS } from '../data/servicios';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-title">{SITE.name}</div>
+        <p style="font-size: 0.95rem; max-width: 34ch;">
+          {SITE.tagline}. Distribuidor autorizado de Emsisoft Antimalware y soluciones
+          informáticas para empresas en Nicaragua.
+        </p>
+        <p style="font-size: 0.9rem; margin: 0;">
+          <strong>Ubicación:</strong> {SITE.address.locality}, {SITE.address.country}
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-title">Servicios</div>
+        <ul class="footer-list">
+          {
+            SERVICIOS.map((s) => (
+              <li>
+                <a href={`/servicios/${s.slug}/`}>{s.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-title">Empresa</div>
+        <ul class="footer-list">
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/noticias/">Noticias</a></li>
+          <li><a href="/nosotros/">Nosotros</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+          <li><a href="/rss.xml">Feed RSS</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-title">Contacto</div>
+        <ul class="footer-list">
+          <li>
+            <a href={SITE.whatsappMsgHref} target="_blank" rel="noopener noreferrer">
+              WhatsApp: {SITE.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={SITE.phoneHref}>Teléfono: {SITE.phoneDisplay}</a>
+          </li>
+          <li>
+            <a href={SITE.emailHref}>{SITE.email}</a>
+          </li>
+          <li>
+            <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer">
+              Facebook
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {year} {SITE.name}. Todos los derechos reservados.</span>
+      <span>{SITE.address.locality}, {SITE.address.country}</span>
+    </div>
+  </div>
+</footer>
