@@ -1,0 +1,18 @@
+{
+  "name": "landsmultiservices",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "routes": {
+    "/blog.html": { "to": "/noticias/", "status": 301 },
+    "/blog-detail.html": { "to": "/noticias/", "status": 301 },
+    "/contact.html": { "to": "/contacto/", "status": 301 },
+    "/project-detail.html": { "to": "/servicios/", "status": 301 }
+  }
+}
